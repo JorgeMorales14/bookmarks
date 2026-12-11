@@ -82,6 +82,13 @@ describe("matchesSearch (D26: the server's search rules)", () => {
     expect(matchesSearch(bm("No underscore"), "_")).toBe(false);
   });
 
+  it("R1: matches a substring of the url fragment, since the full stored url is searched (D21)", () => {
+    const withFragment = bm("Docs", "https://a.com/p#intro");
+    expect(matchesSearch(withFragment, "intro")).toBe(true);
+    expect(matchesSearch(withFragment, "#intro")).toBe(true);
+    expect(matchesSearch(withFragment, "p#intro")).toBe(true);
+  });
+
   it("does not match `é` against `e`, in either direction", () => {
     // The url has no `e` or `é`, so only the title is compared.
     const url = "https://cv.org/1";
