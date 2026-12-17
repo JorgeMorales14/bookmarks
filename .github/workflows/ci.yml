@@ -172,6 +172,12 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+      # Module 07 fault injection: fails the job on purpose to prove the quality gate blocks the merge.
+      - name: Controlled quality gate failure
+        run: |
+          echo "::error::Intentional quality gate failure"
+          exit 1
+
   e2e:
     needs: checks
     runs-on: ubuntu-latest
